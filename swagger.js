@@ -1,6 +1,9 @@
 const swaggerJsdoc = require('swagger-jsdoc');
 const fs = require('fs');
 
+const URL = process.env.URL || 'localhost:3000';
+const PROTOCOL = process.env.NODE_ENV === 'production' ? 'https' : 'http';
+
 const options = {
   definition: {
     openapi: '3.0.0',
@@ -11,8 +14,8 @@ const options = {
     },
     servers: [
       {
-        url: 'http://localhost:3000/api',
-        description: 'Development server',
+        url: `${PROTOCOL}://${URL}/api`,
+        description: process.env.NODE_ENV === 'production' ? 'Production server' : 'Development server',
       },
     ],
     components: {
